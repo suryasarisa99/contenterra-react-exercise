@@ -1,0 +1,201 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark light;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #141414;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+}
+a {
+  color: rgb(143, 167, 195);
+  &:visited {
+    color: rgb(195, 143, 192);
+  }
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #242424;
+}
+.hidden {
+  display: none;
+}
+.grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 24px;
+  padding-top: 40px;
+}
+
+@media (min-width: 769px) {
+  .content {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 0px;
+    gap: 12px;
+    padding-top: 30px;
+    /* background-color: red; */
+  }
+}
+.card {
+  border-radius: 12px;
+  padding: 24px;
+  margin: 12px;
+  /* margin: 16px 16px; */
+  margin-bottom: 20px;
+  border: 1px solid #333;
+  background-color: #1c1c1c;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  /* background: linear-gradient(135deg, #111111 0%, #383838 100%); */
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1f1f1f 100%);
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      #ff6b6b,
+      #4ecdc4,
+      #45b7d1,
+      #96ceb4,
+      #ffeaa7
+    );
+    opacity: 0.8;
+  }
+
+  &:hover {
+    &::before {
+      background: linear-gradient(
+        90deg,
+        #ff2323,
+        #00ffee,
+        #00d0ff,
+        hsl(152, 100%, 50%),
+        #ffc401
+      );
+    }
+  }
+
+  /* &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+    border-color: #555;
+  } */
+}
+.card h1.title {
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card .content {
+  margin-bottom: 20px;
+  color: #e0e0e0de;
+  overflow: auto;
+  /* max-height: 300px; */
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+  flex: 1;
+}
+
+.card .footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.card .link-btn {
+  text-decoration: none;
+  color: #cfcfcf;
+  font-weight: 500;
+  border: 1px solid #333;
+  padding: 4px 16px;
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  .reddit-logo {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background-color: #232323;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+ol,
+ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #414141, transparent);
+  margin: 16px 0;
+}
+.no-content {
+  color: gray;
+  flex-grow: 1;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
